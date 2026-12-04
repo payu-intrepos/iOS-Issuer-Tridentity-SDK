@@ -1,0 +1,1702 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name TridentitySDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import AVFoundation
+import Combine
+import CommonCrypto
+import CoreData
+import CoreGraphics
+import CoreLocation
+import CoreTelephony
+import CoreText
+import CryptoKit
+import Darwin
+import DeveloperToolsSupport
+import Foundation
+import LocalAuthentication
+import MachO
+import MessageUI
+import ObjectiveC
+import PayUAnalyticsKit
+import PayUCrashReporter
+import QuartzCore
+import Security
+import Swift
+import SwiftUI
+import SystemConfiguration
+import UIKit
+import UserNotifications
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os.log
+import os
+extension QuartzCore.CALayer {
+  public func logLayerTree(withIndent: Swift.Int = 0)
+}
+@objc @_Concurrency.MainActor @preconcurrency open class TDYPKHUDSuccessView : TridentitySDK.TDYPKHUDSquareBaseView, TridentitySDK.TDYPKHUDAnimating {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(title: Swift.String? = nil, subtitle: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc open func startAnimation()
+  @_Concurrency.MainActor @preconcurrency @objc open func stopAnimation()
+  @objc deinit
+}
+public protocol TransactionInfo {
+  #if compiler(>=5.3) && $NonescapableTypes
+  var amount: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var merchantName: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var productId: Swift.String? { get }
+  #endif
+  var timeStamp: Swift.Double { get }
+  var expTimeStamp: Swift.Double { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  var type: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var transactionId: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var requesterTxnId: Swift.String? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var authenticationType: Swift.String? { get }
+  #endif
+}
+public protocol TransactionPayment {
+  associatedtype Info : TridentitySDK.TransactionInfo
+  var transaction: Self.Info { get }
+  var paymentStatus: TridentitySDK.PushStatus { get }
+}
+@_inheritsConvenienceInitializers @objc public class ClientConfig : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum TDYHUDContentType {
+  case success
+  case error
+  case progress
+  case image(UIKit.UIImage?)
+  case rotatingImage(UIKit.UIImage?)
+  case labeledSuccess(title: Swift.String?, subtitle: Swift.String?)
+  case labeledError(title: Swift.String?, subtitle: Swift.String?)
+  case labeledProgress(title: Swift.String?, subtitle: Swift.String?)
+  case labeledImage(image: UIKit.UIImage?, title: Swift.String?, subtitle: Swift.String?)
+  case labeledRotatingImage(image: UIKit.UIImage?, title: Swift.String?, subtitle: Swift.String?)
+  case label(Swift.String?)
+  case systemActivity
+  case customView(view: UIKit.UIView)
+}
+@_hasMissingDesignatedInitializers final public class TDYHUD {
+  public static var dimsBackground: Swift.Bool {
+    get
+    set
+  }
+  public static var allowsInteraction: Swift.Bool {
+    get
+    set
+  }
+  public static var leadingMargin: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  public static var trailingMargin: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  public static var isVisible: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func show(_ content: TridentitySDK.TDYHUDContentType, onView view: UIKit.UIView? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func hide(_ completion: ((Swift.Bool) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func hide(animated: Swift.Bool, completion: ((Swift.Bool) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func hide(afterDelay delay: Foundation.TimeInterval, completion: ((Swift.Bool) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func flash(_ content: TridentitySDK.TDYHUDContentType, onView view: UIKit.UIView? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func flash(_ content: TridentitySDK.TDYHUDContentType, onView view: UIKit.UIView? = nil, delay: Foundation.TimeInterval, completion: ((Swift.Bool) -> Swift.Void)? = nil)
+  #endif
+  public static func registerForKeyboardNotifications()
+  public static func deregisterFromKeyboardNotifications()
+  @objc deinit
+}
+@objc public class PaymentSheetCommonConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var declineButtonText: Swift.String {
+    get
+  }
+  @objc public var headerTextForContents: Swift.String {
+    get
+  }
+  @objc public var amountLabel: Swift.String {
+    get
+  }
+  @objc public var payingToLabel: Swift.String {
+    get
+  }
+  @objc public var cardDetailsLabel: Swift.String {
+    get
+  }
+  @objc public var timeRemainingLabel: Swift.String {
+    get
+  }
+  @objc public var swipeToPayButtonText: Swift.String {
+    get
+  }
+  @objc public var merchantPrefixText: Swift.String {
+    get
+  }
+  @objc public var sliderIconUrl: Swift.String {
+    get
+  }
+  @objc public var poweredByImageUrl: Swift.String {
+    get
+  }
+  @objc public var processingLoaderText: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(declineButtonText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, amountLabel: Swift.String? = nil, payingToLabel: Swift.String? = nil, cardDetailsLabel: Swift.String? = nil, timeRemainingLabel: Swift.String? = nil, swipeToPayButtonText: Swift.String? = nil, merchantPrefixText: Swift.String? = nil, sliderIconUrl: Swift.String? = nil, poweredByImageUrl: Swift.String? = nil, processingLoaderText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class TotpPaymentSheetConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var oneTimePasswordLabel: Swift.String {
+    get
+  }
+  @objc public var copyOtpButtonText: Swift.String {
+    get
+  }
+  @objc public var copiedOtpToastText: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(oneTimePasswordLabel: Swift.String? = nil, copyOtpButtonText: Swift.String? = nil, copiedOtpToastText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PaymentResultSheetConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var s3ImageUrl: Swift.String {
+    get
+  }
+  @objc public var headerTextForContents: Swift.String {
+    get
+  }
+  @objc public var subTextForContents: Swift.String {
+    get
+  }
+  @objc public var buttonText: Swift.String {
+    get
+  }
+  @objc public init(s3ImageUrl: Swift.String = "", headerTextForContents: Swift.String = "", subTextForContents: Swift.String = "", buttonText: Swift.String = "Got It")
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public enum KeyChainKey : Swift.String, Swift.Codable {
+  case clientId
+  case secretKey
+  case apiKey
+  case clientServerPubkey
+  case clientToken
+  case clientExpiry
+  case clientBin
+  case clientFCMToken
+  case registeredPhoneNumber
+  case cif
+  case themeConfig
+  case requestOrTransactionId
+  case customerId
+  case consentId
+  case featureId
+  case aesKey
+  case payloadSecretKey
+  case serverPubkey
+  case token
+  case expiry
+  case deviceUUID
+  case simID
+  case isDateAndTimeAutoSet
+  case biometricAuthenticationData
+  case biomtricPopupShown
+  case offlineOtp
+  case appId
+  case environment
+  case shouldAllowSecurityCheck
+  case registeredPhone
+  case bankURL
+  case bankId
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@objc public class SubHeadingThemeCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor: Swift.String?, fontName: Swift.String?
+  @objc public var fontSize: Swift.Int {
+    get
+  }
+  @objc public var backgroundColor: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor: Swift.String? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 14, backgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class SecondaryCustomButtonCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var enabledBackgroundColor: Swift.String? {
+    get
+  }
+  @objc public var enabledTextColor: Swift.String? {
+    get
+  }
+  @objc public var disabledBackgroundColor: Swift.String? {
+    get
+  }
+  @objc public var disabledTextColor: Swift.String? {
+    get
+  }
+  @objc public var isGradientEnabled: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(enabledBackgroundColor: Swift.String? = nil, enabledTextColor: Swift.String? = nil, disabledBackgroundColor: Swift.String? = nil, disabledTextColor: Swift.String? = nil, isGradientEnabled: Swift.Bool = false)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class HeadingThemeCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor: Swift.String?, fontName: Swift.String?
+  @objc public var fontSize: Swift.Int
+  @objc public var backgroundColor: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor: Swift.String? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 18, backgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class OfflineOTPScreenConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var appBarText: Swift.String?, topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?
+  @objc public var subTextForContents: Swift.String?, copyText: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(appBarText: Swift.String? = nil, topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, copyText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class ThemeModel : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var uiCustomization: TridentitySDK.UICustomization? {
+    get
+  }
+  @objc public var textCustomization: TridentitySDK.TextCustomization? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(uiCustomization: TridentitySDK.UICustomization? = nil, textCustomization: TridentitySDK.TextCustomization? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class BottomSheetAuthenticationPopupConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var declineButtontext: Swift.String?, swipeToPayButtonText: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, declineButtontext: Swift.String? = nil, swipeToPayButtonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc @_inheritsConvenienceInitializers open class PKHUDAssets : ObjectiveC.NSObject {
+  open class var crossImage: UIKit.UIImage {
+    get
+  }
+  open class var checkmarkImage: UIKit.UIImage {
+    get
+  }
+  open class var progressActivityImage: UIKit.UIImage {
+    get
+  }
+  open class var progressCircularImage: UIKit.UIImage {
+    get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@available(*, unavailable, renamed: "Notification.Name.reachabilityChanged")
+public let SDKReachabilityChangedNotification: Foundation.NSNotification.Name
+extension Foundation.NSNotification.Name {
+  public static let reachabilityChanged: Foundation.Notification.Name
+}
+public enum Status : Swift.String {
+  case initiated
+  case inProgress
+  case success
+  case failure
+  case cancelled
+  case notSpecified
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum EventType : Swift.String {
+  case info
+  case error
+  case notSpecified
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum EventSeverity : Swift.String {
+  case low
+  case medium
+  case high
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public func base32Encode(_ data: Foundation.Data) -> Swift.String
+public func base32HexEncode(_ data: Foundation.Data) -> Swift.String
+#if compiler(>=5.3) && $NonescapableTypes
+public func base32DecodeToData(_ string: Swift.String) -> Foundation.Data?
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
+public func base32HexDecodeToData(_ string: Swift.String) -> Foundation.Data?
+#endif
+public func base32Encode(_ array: [Swift.UInt8]) -> Swift.String
+public func base32HexEncode(_ array: [Swift.UInt8]) -> Swift.String
+#if compiler(>=5.3) && $NonescapableTypes
+public func base32Decode(_ string: Swift.String) -> [Swift.UInt8]?
+#endif
+#if compiler(>=5.3) && $NonescapableTypes
+public func base32HexDecode(_ string: Swift.String) -> [Swift.UInt8]?
+#endif
+extension Swift.String {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var base32DecodedData: Foundation.Data? {
+    get
+  }
+  #endif
+  public var base32EncodedString: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func base32DecodedString(_ encoding: Swift.String.Encoding = .utf8) -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var base32HexDecodedData: Foundation.Data? {
+    get
+  }
+  #endif
+  public var base32HexEncodedString: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func base32HexDecodedString(_ encoding: Swift.String.Encoding = .utf8) -> Swift.String?
+  #endif
+}
+extension Foundation.Data {
+  public var base32EncodedString: Swift.String {
+    get
+  }
+  public var base32EncodedData: Foundation.Data {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var base32DecodedData: Foundation.Data? {
+    get
+  }
+  #endif
+  public var base32HexEncodedString: Swift.String {
+    get
+  }
+  public var base32HexEncodedData: Foundation.Data {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var base32HexDecodedData: Foundation.Data? {
+    get
+  }
+  #endif
+}
+@objc public class ConsentScreenConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var consentPopUpRegisterButtonText: Swift.String? {
+    get
+  }
+  @objc public var consentPopUpSkipButtonText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(consentPopUpRegisterButtonText: Swift.String? = nil, consentPopUpSkipButtonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class BiometricTextConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var lockoutMessage: Swift.String? {
+    get
+  }
+  @objc public var biometricNotAvailable: Swift.String? {
+    get
+  }
+  @objc public var registration: TridentitySDK.BiometricFlowTextConfig? {
+    get
+  }
+  @objc public var transaction: TridentitySDK.BiometricFlowTextConfig? {
+    get
+  }
+  @objc public var permissionDialog: TridentitySDK.BiometricPermissionDialogConfig? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(lockoutMessage: Swift.String? = nil, biometricNotAvailable: Swift.String? = nil, registration: TridentitySDK.BiometricFlowTextConfig? = nil, transaction: TridentitySDK.BiometricFlowTextConfig? = nil, permissionDialog: TridentitySDK.BiometricPermissionDialogConfig? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class DeRegToastConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var deRegSuccessContent: Swift.String {
+    get
+  }
+  @objc public var deRegFailureContent: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(deRegSuccessContent: Swift.String? = nil, deRegFailureContent: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class DeRegConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var deRegPopupConfiguration: TridentitySDK.DeRegPopupConfiguration? {
+    get
+  }
+  @objc public var toastConfiguration: TridentitySDK.DeRegToastConfiguration? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(deRegPopupConfiguration: TridentitySDK.DeRegPopupConfiguration? = nil, toastConfiguration: TridentitySDK.DeRegToastConfiguration? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class RegistrationSuccessDialogConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderActive24HrsText: Swift.String {
+    get
+  }
+  @objc public var buttonTextOk: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, topSubHeaderActive24HrsText: Swift.String? = nil, buttonTextOk: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class RegistrationFailureDialogConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderTextRegError: Swift.String {
+    get
+  }
+  @objc public var topHeaderTextRegFailed: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderSmsErrorText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderInvalidTokenErrorText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderEventTimeOutErrorText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderMobMismatchErrorText: Swift.String {
+    get
+  }
+  @objc public var buttonTextOk: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderTextRegError: Swift.String? = nil, topHeaderTextRegFailed: Swift.String? = nil, topSubHeaderSmsErrorText: Swift.String? = nil, topSubHeaderInvalidTokenErrorText: Swift.String? = nil, topSubHeaderEventTimeOutErrorText: Swift.String? = nil, topSubHeaderMobMismatchErrorText: Swift.String? = nil, buttonTextOk: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class RegConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var registrationSuccessDialogConfiguration: TridentitySDK.RegistrationSuccessDialogConfiguration? {
+    get
+  }
+  @objc public var registrationFailureDialogConfiguration: TridentitySDK.RegistrationFailureDialogConfiguration? {
+    get
+  }
+  @objc public var consentConfiguration: TridentitySDK.ConsentConfiguration? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(registrationSuccessDialogConfiguration: TridentitySDK.RegistrationSuccessDialogConfiguration? = nil, registrationFailureDialogConfiguration: TridentitySDK.RegistrationFailureDialogConfiguration? = nil, consentConfiguration: TridentitySDK.ConsentConfiguration? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class ConsentConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var consentBgUrl: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(consentBgUrl: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class DisplayMessagesConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var authenticationApprovedText: Swift.String {
+    get
+  }
+  @objc public var authenticationDeclinedText: Swift.String {
+    get
+  }
+  @objc public var authenticationCancelledText: Swift.String {
+    get
+  }
+  @objc public var authenticationApiFailureText: Swift.String {
+    get
+  }
+  @objc public var authenticationTimeoutText: Swift.String {
+    get
+  }
+  @objc public var authenticationFallbackText: Swift.String {
+    get
+  }
+  @objc public var authenticationAutoTimeDisabledText: Swift.String {
+    get
+  }
+  @objc public var enableAutoTimeText: Swift.String {
+    get
+  }
+  @objc public var transactionAuthenticationCancelledText: Swift.String {
+    get
+  }
+  @objc public var transactionAuthenticationExpiredText: Swift.String {
+    get
+  }
+  @objc public var transactionAuthenticationFallbackText: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(authenticationApprovedText: Swift.String? = nil, authenticationDeclinedText: Swift.String? = nil, authenticationCancelledText: Swift.String? = nil, authenticationApiFailureText: Swift.String? = nil, authenticationTimeoutText: Swift.String? = nil, authenticationFallbackText: Swift.String? = nil, authenticationAutoTimeDisabledText: Swift.String? = nil, enableAutoTimeText: Swift.String? = nil, transactionAuthenticationCancelledText: Swift.String? = nil, transactionAuthenticationExpiredText: Swift.String? = nil, transactionAuthenticationFallbackText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PushNotificationPlatformTextConfig : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String {
+    get
+  }
+  @objc public var topSubHeaderText: Swift.String {
+    get
+  }
+  @objc public var buttonOKText: Swift.String {
+    get
+  }
+  @objc public var buttonSkipText: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, buttonOKText: Swift.String? = nil, buttonSkipText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PushNotificationPermissionDialogConfig : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var iOS: TridentitySDK.PushNotificationPlatformTextConfig? {
+    get
+  }
+  @objc public var android: TridentitySDK.PushNotificationPlatformTextConfig? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(iOS: TridentitySDK.PushNotificationPlatformTextConfig? = nil, android: TridentitySDK.PushNotificationPlatformTextConfig? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PushNotificationTextConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var permissionDialog: TridentitySDK.PushNotificationPermissionDialogConfig? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(permissionDialog: TridentitySDK.PushNotificationPermissionDialogConfig? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class BiometricFlowTextConfig : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var maxAttemptsMessage: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(maxAttemptsMessage: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class BiometricPermissionDialogConfig : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var iOS: TridentitySDK.PermissionDialogConfig? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(iOS: TridentitySDK.PermissionDialogConfig? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PermissionDialogConfig : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var heading: Swift.String? {
+    get
+  }
+  @objc public var message: Swift.String? {
+    get
+  }
+  @objc public var buttonOKText: Swift.String? {
+    get
+  }
+  @objc public var buttonSkipText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(heading: Swift.String? = nil, message: Swift.String? = nil, buttonOKText: Swift.String? = nil, buttonSkipText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class UIMessageConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var pnTapMessageConfiguration: TridentitySDK.PNTapMessageConfiguration? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(pnTapMessageConfiguration: TridentitySDK.PNTapMessageConfiguration? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PNTapMessageConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var expiredOrNotFoundMessage: Swift.String? {
+    get
+  }
+  @objc public var alreadyActionedPrefix: Swift.String? {
+    get
+  }
+  @objc public var enableStrictHistoryValidation: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(expiredOrNotFoundMessage: Swift.String? = nil, alreadyActionedPrefix: Swift.String? = nil, enableStrictHistoryValidation: Swift.Bool = true)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+final public class TDYFloatValueProvider {
+  public typealias CGFloatValueBlock = (CoreFoundation.CGFloat) -> CoreFoundation.CGFloat
+  final public var float: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  public init(block: @escaping TridentitySDK.TDYFloatValueProvider.CGFloatValueBlock)
+  public init(_ float: CoreFoundation.CGFloat)
+  final public var valueType: any Any.Type {
+    get
+  }
+  final public func hasUpdate(frame: CoreFoundation.CGFloat) -> Swift.Bool
+  final public func value(frame: CoreFoundation.CGFloat) -> Any
+  @objc deinit
+}
+@objc public class SimBindingScreenConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var appBarText: Swift.String?, topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?
+  @objc public var subTextForContents: Swift.String?, textForFullScreenSubContent: Swift.String?, buttonTextForProceed: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(appBarText: Swift.String? = nil, topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, textForFullScreenSubContent: Swift.String? = nil, buttonTextForProceed: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class TextCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var consentScreenConfiguration: TridentitySDK.ConsentScreenConfiguration? {
+    get
+  }
+  @objc public var tncScreenConfiguration: TridentitySDK.TNCScreenConfiguration? {
+    get
+  }
+  @objc public var bottomSheetPermissionPopupConfiguration: TridentitySDK.BottomSheetPermissionPopupConfiguration? {
+    get
+  }
+  @objc public var simBindingScreenConfiguration: TridentitySDK.SimBindingScreenConfiguration? {
+    get
+  }
+  @objc public var bottomSheetSimBindingProcessingPopupConfiguration: TridentitySDK.BottomSheetSimBindingProcessingPopupConfiguration? {
+    get
+  }
+  @objc public var bottomSheetRegistrationSuccessfulPopupConfiguration: TridentitySDK.BottomSheetSuccessConfiguration? {
+    get
+  }
+  @objc public var bottomSheetFailureScreenConfiguration: TridentitySDK.BottomSheetFailureConfiguration? {
+    get
+  }
+  @objc public var transactionHistoryScreenConfiguration: TridentitySDK.TransactionHistoryScreenConfiguration? {
+    get
+  }
+  @objc public var offlineOTPScreenConfiguration: TridentitySDK.OfflineOTPScreenConfiguration? {
+    get
+  }
+  @objc public var bottomSheetAuthenticationPopupConfiguration: TridentitySDK.BottomSheetAuthenticationPopupConfiguration? {
+    get
+  }
+  @objc public var deRegPopupConfiguration: TridentitySDK.DeRegPopupConfiguration? {
+    get
+  }
+  @objc public var biometricTextConfiguration: TridentitySDK.BiometricTextConfiguration? {
+    get
+  }
+  @objc public var uiMessageConfiguration: TridentitySDK.UIMessageConfiguration? {
+    get
+  }
+  @objc public var deRegConfiguration: TridentitySDK.DeRegConfiguration?
+  @objc public var regConfiguration: TridentitySDK.RegConfiguration?
+  @objc public var pushNotificationTextConfiguration: TridentitySDK.PushNotificationTextConfiguration?
+  @objc public var paymentSheetCommonConfiguration: TridentitySDK.PaymentSheetCommonConfiguration? {
+    get
+  }
+  @objc public var totpPaymentSheetConfiguration: TridentitySDK.TotpPaymentSheetConfiguration? {
+    get
+  }
+  @objc public var paymentApprovedSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? {
+    get
+  }
+  @objc public var paymentDeclinedSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? {
+    get
+  }
+  @objc public var paymentExpiredSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? {
+    get
+  }
+  @objc public var noActionAvailableSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? {
+    get
+  }
+  @objc public var deRegistrationSuccessfulSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(consentScreenConfiguration: TridentitySDK.ConsentScreenConfiguration? = nil, tncScreenConfiguration: TridentitySDK.TNCScreenConfiguration? = nil, bottomSheetPermissionPopupConfiguration: TridentitySDK.BottomSheetPermissionPopupConfiguration? = nil, simBindingScreenConfiguration: TridentitySDK.SimBindingScreenConfiguration? = nil, bottomSheetSimBindingProcessingPopupConfiguration: TridentitySDK.BottomSheetSimBindingProcessingPopupConfiguration? = nil, bottomSheetRegistrationSuccessfulPopupConfiguration: TridentitySDK.BottomSheetSuccessConfiguration? = nil, bottomSheetFailureScreenConfiguration: TridentitySDK.BottomSheetFailureConfiguration? = nil, transactionHistoryScreenConfiguration: TridentitySDK.TransactionHistoryScreenConfiguration? = nil, offlineOTPScreenConfiguration: TridentitySDK.OfflineOTPScreenConfiguration? = nil, bottomSheetAuthenticationPopupConfiguration: TridentitySDK.BottomSheetAuthenticationPopupConfiguration? = nil, deRegPopupConfiguration: TridentitySDK.DeRegPopupConfiguration? = nil, biometricTextConfiguration: TridentitySDK.BiometricTextConfiguration? = nil, uiMessageConfiguration: TridentitySDK.UIMessageConfiguration? = nil, deRegConfiguration: TridentitySDK.DeRegConfiguration? = nil, regConfiguration: TridentitySDK.RegConfiguration? = nil, pushNotificationTextConfiguration: TridentitySDK.PushNotificationTextConfiguration? = nil, paymentSheetCommonConfiguration: TridentitySDK.PaymentSheetCommonConfiguration? = nil, totpPaymentSheetConfiguration: TridentitySDK.TotpPaymentSheetConfiguration? = nil, paymentApprovedSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? = nil, paymentDeclinedSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? = nil, paymentExpiredSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? = nil, noActionAvailableSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? = nil, deRegistrationSuccessfulSheetConfiguration: TridentitySDK.PaymentResultSheetConfiguration? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class TDYPKHUDSquareBaseView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(image: UIKit.UIImage? = nil, title: Swift.String? = nil, subtitle: Swift.String? = nil)
+  #endif
+  @_Concurrency.MainActor @preconcurrency final public let imageView: UIKit.UIImageView
+  @_Concurrency.MainActor @preconcurrency final public let titleLabel: UIKit.UILabel
+  @_Concurrency.MainActor @preconcurrency final public let subtitleLabel: UIKit.UILabel
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func layoutSubviews()
+  @objc deinit
+}
+public class TDYAsset : Swift.Codable {
+  final public let id: Swift.String
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class TNCScreenConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var consentPopUpOkButtonText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(consentPopUpOkButtonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public protocol TridentSDKDelegate : TridentitySDK.SDKClosureDelegate {
+  @objc func fetchStatus(data: [Swift.String : Any])
+  @objc func showCustomerStatus(message: Swift.String)
+}
+@objc public protocol SDKClosureDelegate {
+  @objc optional func sdkDidClose(with info: [Swift.String : Any])
+}
+@objc public protocol HeadlessSDKProtocol {
+  @objc func sdkStatusUpdate(data: [Swift.String : Any])
+}
+@objc public protocol TridentityMFASDKProtocol {
+  @objc func sdkStatusUpdate(data: [Swift.String : Any])
+}
+public struct LogoConfig : Swift.Codable {
+  public var defaultLogo: Swift.String?
+  public var roundedLogo: Swift.String?
+  public var gifLogo: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(defaultLogo: Swift.String? = nil, roundedLogo: Swift.String? = nil, gifLogo: Swift.String? = nil)
+  #endif
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@objc public class ToolbarThemeCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor: Swift.String?, fontName: Swift.String?
+  @objc public var fontSize: Swift.Int {
+    get
+  }
+  @objc public var backgroundColor: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor: Swift.String? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 16, backgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+extension Foundation.Data {
+  public var bytes: [Swift.UInt8] {
+    get
+  }
+}
+infix operator +| : DefaultPrecedence
+infix operator +- : DefaultPrecedence
+public protocol AuthenticatorTheme {
+  var primaryColor: UIKit.UIColor { get }
+  var secondaryColor: UIKit.UIColor { get }
+  var backgroundColor: UIKit.UIColor { get }
+  var navigationBar: UIKit.UIColor { get }
+  var bottomBar: UIKit.UIColor { get }
+}
+@objc public class BottomSheetSuccessConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var buttonText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, buttonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class TransactionHistoryScreenConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var appBarText: Swift.String, topHeaderText: Swift.String, topSubHeaderText: Swift.String, headerTextForContents: Swift.String
+  @objc public var subTextForContents: Swift.String, bottomBarTransactionsText: Swift.String, bottomBarOfflineOTPText: Swift.String
+  @objc public var transactionHistorySectionTitle: Swift.String {
+    get
+  }
+  @objc public var timeRemainingLabel: Swift.String {
+    get
+  }
+  @objc public var openToAuthenticateButtonText: Swift.String {
+    get
+  }
+  @objc public var pendingStatusLabel: Swift.String {
+    get
+  }
+  @objc public var historyDateFormat: Swift.String {
+    get
+  }
+  @objc public var emptyStateTitle: Swift.String {
+    get
+  }
+  @objc public var emptyStateDescription: Swift.String {
+    get
+  }
+  @objc public var emptyStateIconUrl: Swift.String {
+    get
+  }
+  @objc public var titleAlignment: Swift.String {
+    get
+  }
+  @objc public var tileBackgroundColor: Swift.String {
+    get
+  }
+  @objc public var displayMessages: TridentitySDK.DisplayMessagesConfiguration? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(appBarText: Swift.String? = nil, topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, bottomBarTransactionsText: Swift.String? = nil, bottomBarOfflineOTPText: Swift.String? = nil, transactionHistorySectionTitle: Swift.String? = nil, timeRemainingLabel: Swift.String? = nil, openToAuthenticateButtonText: Swift.String? = nil, pendingStatusLabel: Swift.String? = nil, historyDateFormat: Swift.String? = nil, emptyStateTitle: Swift.String? = nil, emptyStateDescription: Swift.String? = nil, emptyStateIconUrl: Swift.String? = nil, titleAlignment: Swift.String? = nil, tileBackgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public enum RegistrationResponseCode : Swift.Int {
+  case success
+  case invalidClientDetail
+  case invalidConsumerId
+  case consentRequired
+  case customerDeregistered
+  case tokenNotAllowed
+  case checksumMismatch
+  case txnIdInvalidOrProcessed
+  case pendingDeregistration
+  case simBindingInit
+  case simBindingTokenDelivered
+  case simBindingTokenDeliveryFailed
+  case simBindingSuccess
+  case registrationEvalFailed
+  case registrationCommL1Failed
+  case registrationCommL2Failed
+  case tempCardIdMissing
+  case binMissing
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers public class KeyChain {
+  public static let shareKC: TridentitySDK.KeyChain
+  public func appKeys() -> [Swift.String]
+  public func userKeys() -> [Swift.String]
+  public func allKeys() -> [Swift.String]
+  public func removeAll() -> Swift.Bool
+  @objc deinit
+}
+public enum TridentitySDKSessionConfigureKey {
+  public static let sessionIdleTimeout: Swift.String
+}
+public enum TridentitySDKSessionCallbackCode : Swift.Int {
+  case inactivityTimeout
+  case hostLogout
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public enum TridentitySDKSessionTerminationEvent {
+  case inactivityTimeout(message: Swift.String, raw: [Swift.String : Any])
+  case hostLogout(message: Swift.String, raw: [Swift.String : Any])
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(sdkDidClosePayload data: [Swift.String : Any])
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, renamed: "init(sdkDidClosePayload:)")
+  public init?(fetchStatusPayload data: [Swift.String : Any])
+  #endif
+  public var displayMessage: Swift.String {
+    get
+  }
+}
+public enum TridentitySDKSessionConfiguration {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func applySessionIdleTimeout(milliseconds: Swift.Int?, to json: inout [Swift.String : Any])
+  #endif
+}
+@_inheritsConvenienceInitializers @objc(TridentitySDKSessionCallbackUtil) final public class TridentitySDKSessionCallbackUtil : ObjectiveC.NSObject {
+  @objc public static let payloadCodeKey: Swift.String
+  @objc public static let payloadMessageKey: Swift.String
+  @objc public static let configureSessionIdleTimeoutKey: Swift.String
+  @objc public static let codeInactivityTimeout: Swift.Int
+  @objc public static let codeHostLogout: Swift.Int
+  @objc public static func isSessionTerminationPayload(_ dict: [Swift.AnyHashable : Any]) -> Swift.Bool
+  @objc public static func isInactivityTimeoutPayload(_ dict: [Swift.AnyHashable : Any]) -> Swift.Bool
+  @objc public static func isHostLogoutPayload(_ dict: [Swift.AnyHashable : Any]) -> Swift.Bool
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public enum ButtonTextTransformType : Swift.Int, Swift.Codable {
+  case lowercase = 0
+  case uppercase = 1
+  case `default` = 2
+  public init(from decoder: any Swift.Decoder) throws
+  public func encode(to encoder: any Swift.Encoder) throws
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public class ButtonCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var primaryButtonCustomization: TridentitySDK.PrimaryCustomButtonCustomization? {
+    get
+  }
+  @objc public var secondaryButtonCustomization: TridentitySDK.SecondaryCustomButtonCustomization? {
+    get
+  }
+  @objc public var fontName: Swift.String? {
+    get
+  }
+  @objc public var fontSize: Swift.Int {
+    get
+  }
+  @objc public var buttonTextTransform: TridentitySDK.ButtonTextTransformType {
+    get
+  }
+  @objc public var cornerRadius: Swift.Int {
+    get
+  }
+  @objc public var bottomSheetSuccessTimeout: Swift.Int {
+    get
+  }
+  @objc public var bottomSheetFailureTimeout: Swift.Int {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(primaryButtonCustomization: TridentitySDK.PrimaryCustomButtonCustomization? = nil, secondaryButtonCustomization: TridentitySDK.SecondaryCustomButtonCustomization? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 16, buttonTextTransform: TridentitySDK.ButtonTextTransformType = .default, cornerRadius: Swift.Int = 8, bottomSheetSuccessTimeout: Swift.Int = 3, bottomSheetFailureTimeout: Swift.Int = 3)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+extension TridentitySDK.ButtonCustomization {
+  @objc dynamic public func setTextTransform(textTransform: TridentitySDK.ButtonTextTransformType)
+  @objc dynamic public func getBtnTextTransform(title: Swift.String) -> Swift.String
+}
+@objc public class PrimaryCustomButtonCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var enabledBackgroundColor: Swift.String? {
+    get
+  }
+  @objc public var enabledTextColor: Swift.String? {
+    get
+  }
+  @objc public var disabledBackgroundColor: Swift.String? {
+    get
+  }
+  @objc public var disabledTextColor: Swift.String? {
+    get
+  }
+  @objc public var isGradientEnabled: Swift.Bool {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(enabledBackgroundColor: Swift.String? = nil, enabledTextColor: Swift.String? = nil, disabledBackgroundColor: Swift.String? = nil, disabledTextColor: Swift.String? = nil, isGradientEnabled: Swift.Bool = false)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class TDYPKHUDWideBaseView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public init()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+}
+@objc @_Concurrency.MainActor @preconcurrency open class TDYPKHUDTextView : TridentitySDK.TDYPKHUDWideBaseView {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(text: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func layoutSubviews()
+  @_Concurrency.MainActor @preconcurrency final public let titleLabel: UIKit.UILabel
+  @objc deinit
+}
+public struct DefaultConstants {
+  public static let processingCircleColor: Swift.String
+}
+@objc @_Concurrency.MainActor @preconcurrency final public class TDYPKHUDSystemActivityIndicatorView : TridentitySDK.TDYPKHUDSquareBaseView, TridentitySDK.TDYPKHUDAnimating {
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public init()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc override final public func layoutSubviews()
+  @_Concurrency.MainActor @preconcurrency @objc final public func startAnimation()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers open class TDYPKHUD : ObjectiveC.NSObject {
+  public var viewToPresentOn: UIKit.UIView?
+  public typealias TimerAction = (Swift.Bool) -> Swift.Void
+  @available(*, deprecated, message: "Will be removed with Swift4 support, use gracePeriod instead")
+  public var graceTime: Foundation.TimeInterval {
+    get
+    set(newPeriod)
+  }
+  public var gracePeriod: Swift.Double
+  open class var sharedHUD: TridentitySDK.TDYPKHUD {
+    get
+  }
+  @objc override dynamic public init()
+  convenience public init(viewToPresentOn view: UIKit.UIView)
+  @objc deinit
+  open var dimsBackground: Swift.Bool
+  open var userInteractionOnUnderlyingViewsEnabled: Swift.Bool {
+    get
+    set
+  }
+  open var isVisible: Swift.Bool {
+    get
+  }
+  open var contentView: UIKit.UIView {
+    get
+    set
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  open var effect: UIKit.UIVisualEffect? {
+    get
+    set
+  }
+  #endif
+  open var leadingMargin: CoreFoundation.CGFloat
+  open var trailingMargin: CoreFoundation.CGFloat
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func show(onView view: UIKit.UIView? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func hide(animated anim: Swift.Bool = true, completion: TridentitySDK.TDYPKHUD.TimerAction? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func hide(_ animated: Swift.Bool, completion: TridentitySDK.TDYPKHUD.TimerAction? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  open func hide(afterDelay delay: Foundation.TimeInterval, completion: TridentitySDK.TDYPKHUD.TimerAction? = nil)
+  #endif
+}
+public enum WibmoAuthenticatorError : Swift.Error {
+  public var domain: Swift.String {
+    get
+  }
+  case connectionError(reason: TridentitySDK.ConnectionFailureReason)
+  case serverResponse(reason: TridentitySDK.ServerResponseFailure)
+  case unknownError
+  case sdkTimedout
+  case retryLimitBreached
+  case biometricFailed
+  case tokenExpired
+  case registerFailed(reason: TridentitySDK.RegisterFailedReason)
+  case failedByReason(Swift.String)
+  case updateTransactionFailed(reason: Swift.String)
+  case invalidParameter(Swift.String)
+}
+extension TridentitySDK.WibmoAuthenticatorError : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+public enum RegisterFailedReason {
+  case pvcRetry
+  case bindingFailed
+  case smsSendError(reason: TridentitySDK.SmsSendFailureReason)
+  case invalidToken
+  case mobileNumberMismatch
+}
+public enum ConnectionFailureReason {
+  case noInternetAccess
+  case apiTokenExpired
+  case apiFailure
+  public static func == (a: TridentitySDK.ConnectionFailureReason, b: TridentitySDK.ConnectionFailureReason) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum ServerResponseFailure {
+  case serverError(Swift.String?)
+  case serverErrorWithCode(Swift.String?, code: Swift.Int)
+}
+public enum SmsSendFailureReason {
+  case cancelled
+  case failed
+  case notAvailable
+  case invalidToken
+  case eventTimeout
+  public static func == (a: TridentitySDK.SmsSendFailureReason, b: TridentitySDK.SmsSendFailureReason) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+extension TridentitySDK.RegisterFailedReason : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+extension TridentitySDK.ConnectionFailureReason : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+extension TridentitySDK.ServerResponseFailure : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+extension TridentitySDK.SmsSendFailureReason : Foundation.LocalizedError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var errorDescription: Swift.String? {
+    get
+  }
+  #endif
+}
+@_hasMissingDesignatedInitializers final public class TDYPKHUDAnimation {
+  public static let discreteRotation: QuartzCore.CAAnimation
+  @objc deinit
+}
+@objc public class DeRegPopupConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var okButtonText: Swift.String?, cancelButtonText: Swift.String?
+  @objc public var deregisterOptionText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, okButtonText: Swift.String? = nil, cancelButtonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public protocol NotificationState : AnyObject {
+  #if compiler(>=5.3) && $NonescapableTypes
+  func doClearNotification(_ trnxID: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func recievedNotification(_ trnxID: Swift.String?)
+  #endif
+}
+public struct PushTransactionConvertor {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func makeTransactionDetail(fromPushInfo userInfo: [Swift.AnyHashable : Any]) -> TridentitySDK.TransactionDetail?
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers public class TridentitySDKInterface : ObjectiveC.NSObject {
+  @objc public static let shared: TridentitySDK.TridentitySDKInterface
+  @objc weak public var tridentSDKDelegate: (any TridentitySDK.TridentSDKDelegate)? {
+    @objc get
+    @objc set
+  }
+  weak public var notificationDelegate: (any TridentitySDK.NotificationState)?
+  @objc deinit
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc dynamic public func configureClient(clientIdentifier: Swift.String)
+  @objc dynamic public func configureSDK(jsonObject: [Swift.String : Any], completionHandler: @escaping (Swift.Bool, [Swift.String : Any]) -> Swift.Void)
+  @objc dynamic public func registerFCM(fcmToken: Swift.String, statusDelegate: any TridentitySDK.TridentSDKDelegate)
+}
+extension TridentitySDK.TridentitySDKInterface {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc dynamic public func initiateRegistration(jsonObject: [Swift.String : Any], presenter: UIKit.UIViewController, completionHandler: @escaping (Swift.Bool, [Swift.String : Any]?) -> Swift.Void)
+  #endif
+}
+extension TridentitySDK.TridentitySDKInterface {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc dynamic public func checkRegistrationStatus(jsonObject: [Swift.String : Any], completionHandler: @escaping (Swift.Bool, [Swift.String : Any]?) -> Swift.Void)
+  #endif
+}
+extension TridentitySDK.TridentitySDKInterface {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc dynamic public func validateToken(token: Swift.String, channel: Swift.String, completionHandler: @escaping (TridentitySDK.TDYTokenValidateResponse?, (any Swift.Error)?) -> Swift.Void)
+  #endif
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc dynamic public func processTransaction(notificationInfo userInfo: [Swift.AnyHashable : Any], presenter: UIKit.UIViewController)
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc dynamic public func fetchTransactionHistory(jsonObject: [Swift.String : Any], statusDelegate: any TridentitySDK.TridentSDKDelegate)
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc dynamic public func deRegisterUser(statusDelegate: any TridentitySDK.TridentSDKDelegate)
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc dynamic public func setTransactionId(transactionId: Swift.String)
+}
+extension TridentitySDK.TridentitySDKInterface {
+  @objc(logoutSDKWithCompletionHandler:) dynamic public func logoutSDK(completionHandler: @escaping (Swift.Bool, [Swift.String : Any]) -> Swift.Void)
+}
+public enum TDYOTPAlgorithm {
+  case sha1
+  case sha256
+  case sha512
+  public static func == (a: TridentitySDK.TDYOTPAlgorithm, b: TridentitySDK.TDYOTPAlgorithm) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc public class LabelCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var headingCustomization: TridentitySDK.HeadingThemeCustomization? {
+    get
+  }
+  @objc public var subHeadingCustomization: TridentitySDK.SubHeadingThemeCustomization? {
+    get
+  }
+  @objc public var primaryTextCustomization: TridentitySDK.PrimaryTextCustomization? {
+    get
+  }
+  @objc public var secondaryTextCustomization: TridentitySDK.SecondaryTextCustomization? {
+    get
+  }
+  @objc public var fontSizeCustomization: TridentitySDK.LabelFontSizeCustomization? {
+    get
+  }
+  @objc public var textColorCustomization: TridentitySDK.LabelTextColorCustomization? {
+    get
+  }
+  @objc public var fontNameCustomization: TridentitySDK.LabelFontNameCustomization? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(headingCustomization: TridentitySDK.HeadingThemeCustomization? = nil, subHeadingCustomization: TridentitySDK.SubHeadingThemeCustomization? = nil, primaryTextCustomization: TridentitySDK.PrimaryTextCustomization? = nil, secondaryTextCustomization: TridentitySDK.SecondaryTextCustomization? = nil, fontSizeCustomization: TridentitySDK.LabelFontSizeCustomization? = nil, textColorCustomization: TridentitySDK.LabelTextColorCustomization? = nil, fontNameCustomization: TridentitySDK.LabelFontNameCustomization? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class PrimaryTextCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor: Swift.String?, fontName: Swift.String?
+  @objc public var fontSize: Swift.Int {
+    get
+  }
+  @objc public var backgroundColor: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor: Swift.String? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 14, backgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class SecondaryTextCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor: Swift.String?, fontName: Swift.String?
+  @objc public var fontSize: Swift.Int {
+    get
+  }
+  @objc public var backgroundColor: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor: Swift.String? = nil, fontName: Swift.String? = nil, fontSize: Swift.Int = 12, backgroundColor: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class LabelFontSizeCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var fontSize1: Swift.Int {
+    get
+  }
+  @objc public var fontSize2: Swift.Int {
+    get
+  }
+  @objc public var fontSize3: Swift.Int {
+    get
+  }
+  @objc public init(fontSize1: Swift.Int = 20, fontSize2: Swift.Int = 14, fontSize3: Swift.Int = 12)
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class LabelTextColorCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var textColor1: Swift.String? {
+    get
+  }
+  @objc public var textColor2: Swift.String? {
+    get
+  }
+  @objc public var textColor3: Swift.String? {
+    get
+  }
+  @objc public var textColor4: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(textColor1: Swift.String? = nil, textColor2: Swift.String? = nil, textColor3: Swift.String? = nil, textColor4: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class LabelFontNameCustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var fontName1: Swift.String? {
+    get
+  }
+  @objc public var fontName2: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(fontName1: Swift.String? = nil, fontName2: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc @_hasMissingDesignatedInitializers public class TransactionDetail : ObjectiveC.NSObject {
+  public var amount: Swift.String
+  public var merchantName: Swift.String
+  public var timeStamp: Swift.Double
+  public var expTimeStamp: Swift.Double
+  public var type: Swift.String?
+  public var transactionId: Swift.String
+  public var lastFourDigits: Swift.String?
+  public var cardNetwork: Swift.String?
+  public var authenticationType: Swift.String
+  public var expireTimer: Foundation.Timer?
+  public var otp: Swift.String?
+  public var otpExpiryTime: Swift.Double?
+  @objc deinit
+}
+public struct TDYHOTP {
+  public let secret: Foundation.Data
+  public let digits: Swift.Int
+  public let algorithm: TridentitySDK.TDYOTPAlgorithm
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(secret: Foundation.Data, digits: Swift.Int = 6, algorithm: TridentitySDK.TDYOTPAlgorithm = .sha1)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func generate(counter: Swift.UInt64) -> Swift.String?
+  #endif
+}
+public enum PushStatus : Swift.String, Swift.Codable {
+  case accept
+  case decline
+  case expired
+  case cancelled
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public typealias URLString = Swift.String
+extension Swift.Array where Element == Swift.UInt8 {
+  public func toHexString() -> Swift.String
+}
+@objc public protocol TDYPKHUDAnimating {
+  @objc func startAnimation()
+  @objc optional func stopAnimation()
+}
+public struct TDYTOTP {
+  public let secret: Foundation.Data
+  public let digits: Swift.Int
+  public let timeInterval: Swift.Int
+  public let algorithm: TridentitySDK.TDYOTPAlgorithm
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(secret: Foundation.Data, digits: Swift.Int = 6, timeInterval: Swift.Int = 60, algorithm: TridentitySDK.TDYOTPAlgorithm = .sha1)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func generate(time: Foundation.Date) -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func generate(secondsPast1970: Swift.Int) -> Swift.String?
+  #endif
+}
+@objc @_Concurrency.MainActor @preconcurrency open class TDYPKHUDErrorView : TridentitySDK.TDYPKHUDSquareBaseView, TridentitySDK.TDYPKHUDAnimating {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(title: Swift.String? = nil, subtitle: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc public func startAnimation()
+  @_Concurrency.MainActor @preconcurrency @objc public func stopAnimation()
+  @objc deinit
+}
+@objc public class TDYTokenValidateResponse : ObjectiveC.NSObject, Swift.Codable {
+  @objc final public let status: Swift.String?
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+  required public init(from decoder: any Swift.Decoder) throws
+}
+@objc public class BottomSheetSimBindingProcessingPopupConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var numberVerificationProcessingText: Swift.String?, numberVerifiedText: Swift.String?, biometricSetupText: Swift.String?, biometricVerifiedText: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, numberVerificationProcessingText: Swift.String? = nil, numberVerifiedText: Swift.String? = nil, biometricSetupText: Swift.String? = nil, biometricVerifiedText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc @_Concurrency.MainActor @preconcurrency open class TDYPKHUDProgressView : TridentitySDK.TDYPKHUDSquareBaseView, TridentitySDK.TDYPKHUDAnimating {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public init(title: Swift.String? = nil, subtitle: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc public func startAnimation()
+  @_Concurrency.MainActor @preconcurrency @objc public func stopAnimation()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class TDYPKHUDRotatingImageView : TridentitySDK.TDYPKHUDSquareBaseView, TridentitySDK.TDYPKHUDAnimating {
+  @_Concurrency.MainActor @preconcurrency @objc public func startAnimation()
+  @_Concurrency.MainActor @preconcurrency @objc public func stopAnimation()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency override public init(image: UIKit.UIImage? = nil, title: Swift.String? = nil, subtitle: Swift.String? = nil)
+  #endif
+  @objc deinit
+}
+@objc public class BottomSheetFailureConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var buttonText: Swift.String? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, buttonText: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+public struct TDYS3EndPoint {
+  public var clientAssestsUrl: Foundation.URL {
+    get
+  }
+  public var commonAssestsUrl: Foundation.URL {
+    get
+  }
+  public var headers: [Swift.String : Any] {
+    get
+  }
+}
+@objc public class UICustomization : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var processingCircleColor: Swift.String? {
+    get
+  }
+  @objc public var cardNetworks: [Swift.String : Swift.String]? {
+    get
+  }
+  @objc public var buttonCustomization: TridentitySDK.ButtonCustomization? {
+    get
+  }
+  @objc public var toolbarCustomization: TridentitySDK.ToolbarThemeCustomization? {
+    get
+  }
+  @objc public var labelCustomization: TridentitySDK.LabelCustomization? {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(processingCircleColor: Swift.String? = nil, cardNetworks: [Swift.String : Swift.String]? = nil, buttonCustomization: TridentitySDK.ButtonCustomization? = nil, toolbarCustomization: TridentitySDK.ToolbarThemeCustomization? = nil, labelCustomization: TridentitySDK.LabelCustomization? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+@objc public class BottomSheetPermissionPopupConfiguration : ObjectiveC.NSObject, Swift.Codable {
+  @objc public var topHeaderText: Swift.String?, topSubHeaderText: Swift.String?, headerTextForContents: Swift.String?, subTextForContents: Swift.String?
+  @objc public var buttonTextForAllowPermissions: Swift.String?, buttonTextForSkipPermissions: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(topHeaderText: Swift.String? = nil, topSubHeaderText: Swift.String? = nil, headerTextForContents: Swift.String? = nil, subTextForContents: Swift.String? = nil, buttonTextForAllowPermissions: Swift.String? = nil, buttonTextForSkipPermissions: Swift.String? = nil)
+  #endif
+  required public init(from decoder: any Swift.Decoder) throws
+  @objc deinit
+  public func encode(to encoder: any Swift.Encoder) throws
+}
+extension TridentitySDK.KeyChainKey : Swift.Equatable {}
+extension TridentitySDK.KeyChainKey : Swift.Hashable {}
+extension TridentitySDK.KeyChainKey : Swift.RawRepresentable {}
+extension TridentitySDK.Status : Swift.Equatable {}
+extension TridentitySDK.Status : Swift.Hashable {}
+extension TridentitySDK.Status : Swift.RawRepresentable {}
+extension TridentitySDK.EventType : Swift.Equatable {}
+extension TridentitySDK.EventType : Swift.Hashable {}
+extension TridentitySDK.EventType : Swift.RawRepresentable {}
+extension TridentitySDK.EventSeverity : Swift.Equatable {}
+extension TridentitySDK.EventSeverity : Swift.Hashable {}
+extension TridentitySDK.EventSeverity : Swift.RawRepresentable {}
+extension TridentitySDK.RegistrationResponseCode : Swift.Equatable {}
+extension TridentitySDK.RegistrationResponseCode : Swift.Hashable {}
+extension TridentitySDK.RegistrationResponseCode : Swift.RawRepresentable {}
+extension TridentitySDK.TridentitySDKSessionCallbackCode : Swift.Equatable {}
+extension TridentitySDK.TridentitySDKSessionCallbackCode : Swift.Hashable {}
+extension TridentitySDK.TridentitySDKSessionCallbackCode : Swift.RawRepresentable {}
+extension TridentitySDK.ButtonTextTransformType : Swift.Equatable {}
+extension TridentitySDK.ButtonTextTransformType : Swift.Hashable {}
+extension TridentitySDK.ButtonTextTransformType : Swift.RawRepresentable {}
+extension TridentitySDK.ConnectionFailureReason : Swift.Equatable {}
+extension TridentitySDK.ConnectionFailureReason : Swift.Hashable {}
+extension TridentitySDK.SmsSendFailureReason : Swift.Equatable {}
+extension TridentitySDK.SmsSendFailureReason : Swift.Hashable {}
+extension TridentitySDK.TDYOTPAlgorithm : Swift.Equatable {}
+extension TridentitySDK.TDYOTPAlgorithm : Swift.Hashable {}
+extension TridentitySDK.PushStatus : Swift.Equatable {}
+extension TridentitySDK.PushStatus : Swift.Hashable {}
+extension TridentitySDK.PushStatus : Swift.RawRepresentable {}

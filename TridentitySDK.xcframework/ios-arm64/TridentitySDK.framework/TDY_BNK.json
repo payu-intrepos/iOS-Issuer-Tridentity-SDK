@@ -1,0 +1,258 @@
+{
+  "uiCustomization": {
+    "processingCircleColor": "#25272C",
+    "cardNetworks": {
+      "v": "https://accosa-ivs.s3.ap-south-1.amazonaws.com/accosa-ivs/v1/emv/visa/images/visa_logo.jpg",
+      "m": "https://wibmo.s3.ap-southeast-1.amazonaws.com/3DSS-Android/mastercard.png"
+    },
+    "buttonCustomization": {
+      "primaryButtonCustomization": {
+        "enabledBackgroundColor": "#f26522",
+        "enabledTextColor": "#FFFFFF",
+        "disabledBackgroundColor": "#F26522",
+        "disabledTextColor": "#FFFFFF",
+        "isGradientEnabled": false
+      },
+      "secondaryButtonCustomization": {
+        "enabledBackgroundColor": "#ffffff",
+        "enabledTextColor": "#F26522",
+        "disabledBackgroundColor": "#F26522",
+        "disabledTextColor": "#FFFFFF",
+        "isGradientEnabled": false
+      },
+      "cornerRadius": 16,
+      "buttonCornerRadius": 16,
+      "fontSize": 18,
+      "fontName": "Montserrat-Bold",
+      "buttonTextTransform": "DEFAULT",
+      "bottomSheetSuccessTimeout": 3,
+      "bottomSheetFailureTimeout": 3
+    },
+    "toolbarCustomization": {
+      "backgroundColor": "#f26522",
+      "textColor": "#ffffff",
+      "fontSize": 10,
+      "fontName": "Montserrat-Bold"
+    },
+    "labelCustomization": {
+      "headingCustomization": {
+        "textColor": "#000000",
+        "fontName": "Montserrat-Bold",
+        "fontSize": 20
+      },
+      "subHeadingCustomization": {
+        "textColor": "#000000",
+        "fontName": "Montserrat-Regular",
+        "fontSize": 12
+      },
+      "textColor": {
+        "textColor1": "#282A2C",
+        "textColor2": "#575C60",
+        "textColor3": "#0D1B2E",
+        "textColor4": "#707070"
+      },
+      "fontSize": {
+        "fontSize1": 20,
+        "fontSize2": 14,
+        "fontSize3": 12
+      },
+      "fontName": {
+        "fontName1": "Montserrat-Bold",
+        "fontName2": "Montserrat-Regular"
+      }
+    }
+  },
+  "textCustomization": {
+    "consentScreenConfiguration": {
+      "consentPopUpRegisterButtonText": "Register",
+      "consentPopUpSkipButtonText": "Skip for now,I'll do it later"
+    },
+    "tncScreenConfiguration": {
+      "consentPopUpOkButtonText": "OK"
+    },
+    "bottomSheetPermissionPopupConfiguration": {
+      "topHeaderText": "Permissions Required",
+      "topSubHeaderText": "We need access to proceed",
+      "headerTextForContents": "Why We Need This",
+      "subTextForContents": "This permission ensures full functionality.",
+      "buttonTextForAllowPermissions": "Allow",
+      "buttonTextForSkipPermissions": "Skip"
+    },
+    "simBindingScreenConfiguration": {
+      "appBarText": "Registration",
+      "topHeaderText": "Bind Your SIM",
+      "topSubHeaderText": "For Secure Access",
+      "headerTextForContents": "Benefits of Binding",
+      "subTextForContents": "Faster, secure transactions.",
+      "textForFullScreenSubContent": "We need to send an SMS to verify the Mobile Number. Select the SIM to send an SMS",
+      "buttonTextForProceed": "Proceed"
+    },
+    "bottomSheetSimBindingProcessingPopupConfiguration": {
+      "topHeaderText": "Set-up Biometric",
+      "topSubHeaderText": "Please wait",
+      "headerTextForContents": "Verifying Details",
+      "subTextForContents": "This may take a moment.",
+      "numberVerificationProcessingText": "Please wait while we verify your mobile number...",
+      "numberVerifiedText": "Mobile number successfully verified.",
+      "biometricSetupText": "Biometric set-up",
+      "biometricVerifiedText": "Finalizing your biometric set-up.."
+    },
+    "bottomSheetRegistrationSuccessfulPopupConfiguration": {
+      "topHeaderText": "",
+      "topSubHeaderText": "",
+      "headerTextForContents": "Congratulations",
+      "subTextForContents": "Flash Pay is setup now! All future payments can be done via your biometric verification.",
+      "buttonText": "TAKING BACK TO MERCHANT"
+    },
+    "bottomSheetFailureScreenConfiguration": {
+      "topHeaderText": "Failed!",
+      "topSubHeaderText": "",
+      "headerTextForContents": "Could not verify mobile number",
+      "subTextForContents": "We couldn't verify your number because it doesn't match what your bank has on record. To set up Face ID, make sure both numbers match, then try again",
+      "buttonText": "TAKING BACK TO MERCHANT"
+    },
+    "transactionHistoryScreenConfiguration": {
+      "appBarText": "Transactions Requests",
+      "topHeaderText": "Authentication History",
+      "topSubHeaderText": "",
+      "headerTextForContents": "",
+      "subTextForContents": "",
+      "bottomBarTransactionsText": "Transaction",
+      "bottomBarOfflineOTPText": "Offline OTP",
+      "transactionHistorySectionTitle": "Transaction History",
+      "timeRemainingLabel": "Time remaining",
+      "openToAuthenticateButtonText": "Open to Authenticate",
+      "pendingStatusLabel": "Pending",
+      "historyDateFormat": "dd MMM''yy, hh:mm a",
+      "emptyStateTitle": "No transactions yet",
+      "emptyStateDescription": "Your transactions will appear on this page.\nUse Secure Pay for Seamless Authentication",
+      "emptyStateIconUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/empty-transactions.pdf",
+      "titleAlignment": "center",
+      "tileBackgroundColor": ""
+    },
+    "offlineOTPScreenConfiguration": {
+      "appBarText": "Card Authentication Services",
+      "topHeaderText": "Offline OTP",
+      "topSubHeaderText": "",
+      "headerTextForContents": "",
+      "subTextForContents": "",
+      "copyText": "Copy to Clipboard"
+    },
+    "bottomSheetAuthenticationPopupConfiguration": {
+      "topHeaderText": "",
+      "topSubHeaderText": "",
+      "headerTextForContents": "Swipe To Pay",
+      "subTextForContents": "",
+      "declineButtontext": "Decline",
+      "swipeToPayButtonText": "Swipe to Pay"
+    },
+    "deRegPopupConfiguration": {
+      "topHeaderText": "",
+      "topSubHeaderText": "",
+      "headerTextForContents": "De-Register",
+      "subTextForContents": "This action will De-Register from Secure Pay. Is this what you intended to do?",
+      "okButtonText": "OK",
+      "cancelButtonText": "Cancel"
+    },
+    "deRegConfiguration": {
+      "deRegPopupConfiguration": {
+        "topHeaderText": "",
+        "topSubHeaderText": "De-Register",
+        "headerTextForContents": "De-Register",
+        "subTextForContents": "This action will disable your Face / Fingerprint ID for authentication of online transactions. Do you really want to de-register?",
+        "okButtonText": "Yes",
+        "cancelButtonText": "Cancel",
+        "deregisterOptionText": "De-Register"
+      },
+      "toastConfiguration": {
+        "deRegSuccessContent": "De-Registration Complete\n Face / Fingerprint ID authentication has been disabled. Please continue using OTP to authenticate & complete online transactions."
+      }
+    },
+    "regConfiguration": {
+      "registrationSuccessDialogConfiguration": {
+        "topHeaderText": "Registration Successful",
+        "topSubHeaderText": "Congratulations, your Face / Fingerprint ID registration is complete.\n\nTo enable online transactions, go to Manage Card → Card Transactions.",
+        "topSubHeaderActive24HrsText": "Congrats! Your Registration is successful. Your services will be active within 24 hrs.",
+        "buttonTextOk": "OK"
+      }
+    },
+    "biometricTextConfiguration": {
+      "registration": {
+        "maxAttemptsMessage": "Maximum biometric attempts exceeded. Please try again later."
+      },
+      "transaction": {
+        "maxAttemptsMessage": "All biometric attempts exhausted. Please enter the OTP on the merchant page to continue."
+      },
+      "lockoutMessage": "Biometric authentication is temporarily locked. Please wait and try again.",
+      "biometricNotAvailable": "Biometric authentication is required but not available. Please check your device settings.",
+      "permissionDialog": {
+        "android": {
+          "heading": "Biometric Permission Required",
+          "message": "This feature requires Face ID or fingerprint access. Please enable biometric permission in your device settings.",
+          "buttonOKText": "Open Settings",
+          "buttonSkipText": "Skip"
+        },
+        "iOS": {
+          "heading": "Biometric Permission Required",
+          "message": "This feature requires Face ID access. Please enable biometric permission in your app settings",
+          "buttonOKText": "Open Settings",
+          "buttonSkipText": "Skip"
+        }
+      }
+    },
+    "uiMessagesV1": {
+      "pnTap": {
+        "expiredOrNotFound": "Your transaction authentication request has expired due to timeout.",
+        "alreadyActionedPrefix": "Transaction Already"
+      }
+    },
+    "paymentSheetCommonConfiguration": {
+      "declineButtonText": "Decline",
+      "headerTextForContents": "Complete your Payment",
+      "amountLabel": "AMOUNT",
+      "payingToLabel": "PAYING TO",
+      "cardDetailsLabel": "CARD DETAILS",
+      "timeRemainingLabel": "Time remaining",
+      "swipeToPayButtonText": "Swipe to Pay",
+      "merchantPrefixText": "to %@",
+      "sliderIconUrl": "",
+      "poweredByImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/powered-by.pdf",
+      "processingLoaderText": ""
+    },
+    "totpPaymentSheetConfiguration": {
+      "oneTimePasswordLabel": "One Time Password",
+      "copyOtpButtonText": "Copy OTP",
+      "copiedOtpToastText": "Copied OTP"
+    },
+    "paymentApprovedSheetConfiguration": {
+      "s3ImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/payment-approved.pdf",
+      "headerTextForContents": "Payment Approved",
+      "subTextForContents": "Please return to the checkout page to complete your payment",
+      "buttonText": "Got It"
+    },
+    "paymentDeclinedSheetConfiguration": {
+      "s3ImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/payment-declined.pdf",
+      "headerTextForContents": "Payment Declined",
+      "subTextForContents": "",
+      "buttonText": "Got It"
+    },
+    "paymentExpiredSheetConfiguration": {
+      "s3ImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/payment-expired.pdf",
+      "headerTextForContents": "Payment Expired",
+      "subTextForContents": "Still want to complete your payment authenticate using the SMS OTP",
+      "buttonText": "Got It"
+    },
+    "noActionAvailableSheetConfiguration": {
+      "s3ImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/no-action-available.pdf",
+      "headerTextForContents": "No action available",
+      "subTextForContents": "This transaction has already been completed or has expired. No further action is required",
+      "buttonText": "Got It"
+    },
+    "deRegistrationSuccessfulSheetConfiguration": {
+      "s3ImageUrl": "https://wibmo.s3.ap-southeast-1.amazonaws.com/issuer-assets/os-platform/deregistration-successful.pdf",
+      "headerTextForContents": "De-registration Successful",
+      "subTextForContents": "Swipe to Pay has been successfully De-registered from your account.",
+      "buttonText": "Got It"
+    }
+  }
+}

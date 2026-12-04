@@ -1,0 +1,4 @@
+framework module TridentitySDK {
+  header "TridentitySDK-Swift.h"
+  requires objc
+}
